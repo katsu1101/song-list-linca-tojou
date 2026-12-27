@@ -14,8 +14,6 @@ const updateDataVersion = () => {
   console.log(`✅ Data version updated: ${timestamp}`);
 };
 
-updateDataVersion();
-
 async function generateJson() {
 
   // 歌リストデータをwebページから読み込む
@@ -42,7 +40,13 @@ async function generateJson() {
     await fetchCsv(process.env.SONG_LIST_SHEET_ID ?? "", process.env.STREAMING_LIST_GID ?? "0")
   fs.writeFileSync(path.join(process.cwd(), "public", "streaming_list.csv"), streamingList);
 
+  // 全てのデータを取得・保存できた後にだけ更新日時を進める
+  updateDataVersion();
+
   console.log("✅ songs.json has been generated!");
 }
 
-generateJson().catch(console.error);
+generateJson().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
