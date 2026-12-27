@@ -1,6 +1,6 @@
 import axios                from "axios";
 import dotenv               from "dotenv";
-import {chromium}           from 'playwright';
+import {Browser, chromium} from 'playwright';
 import {Song, YouTubeVideo} from "@/types";
 
 // 配列を指定したサイズごとに分割する関数
@@ -36,6 +36,14 @@ export const fetchVideos = async (videoIds: string[]): Promise<Record<string, Yo
 
 export async function scrapeSongList(url: string, source: number) {
   const browser = await chromium.launch({headless: true});
+  try {
+    return await scrapeSongListWithBrowser(browser, url, source);
+  } finally {
+    await browser.close();
+  }
+}
+
+async function scrapeSongListWithBrowser(browser: Browser, url: string, source: number) {
   const page = await browser.newPage();
 
   await page.goto(url, {waitUntil: "domcontentloaded"});
@@ -135,8 +143,6 @@ export async function scrapeSongList(url: string, source: number) {
 
     return results;
   }, source);
-
-  await browser.close();
 
   return data;
 }
