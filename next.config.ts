@@ -13,8 +13,6 @@ const updateBuildVersion = () => {
   console.log(`✅ Build version updated: ${timestamp}`);
 };
 
-// 🔽 追加: Next.js のビルド時にバージョンを自動更新
-updateBuildVersion();
 
 const nextConfig: NextConfig = {
   output: "export", // ✅ 静的サイト化
@@ -39,4 +37,12 @@ const withPWA = nextPWA({
   disable: process.env.NODE_ENV !== "production",
 });
 
-export default withPWA(nextConfig);
+// ビルド時のみバージョンを更新する（開発・テスト時の書き換わりを防ぐ）
+const config = (phase: string) => {
+  if (phase === "phase-production-build") {
+    updateBuildVersion();
+  }
+  return withPWA(nextConfig);
+};
+
+export default config;
