@@ -37,12 +37,7 @@ const withPWA = nextPWA({
   disable: process.env.NODE_ENV !== "production",
 });
 
-// ビルド時のみバージョンを更新する（開発・テスト時の書き換わりを防ぐ）
-const config = (phase: string) => {
-  if (phase === "phase-production-build") {
-    updateBuildVersion();
-  }
-  return withPWA(nextConfig);
-};
+// バージョンを更新する（生成ファイルは .gitignore 済みなので差分には出ない）
+updateBuildVersion();
 
-export default config;
+export default withPWA(nextConfig);
