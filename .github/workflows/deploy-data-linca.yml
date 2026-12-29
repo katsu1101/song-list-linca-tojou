@@ -25,7 +25,7 @@ jobs:
           # 例: 生成スクリプトがあるなら
           # npm run generate:json
           # npm run generate:csv
-          node -e "const fs=require('fs'); fs.writeFileSync('public/data-version.json', JSON.stringify({version:new Date().toISOString()}, null, 2));"
+          node -e "const fs=require('fs'); fs.writeFileSync('public/linca/data-version.json', JSON.stringify({version:new Date().toISOString()}, null, 2));"
 
       - name: Verify files (with debug)
         run: |
