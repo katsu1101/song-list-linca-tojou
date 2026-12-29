@@ -77,6 +77,12 @@ export default function RootLayout({
         href={`${basePath}/${site}/favicon-16x16.png`}
       />
       <link rel="manifest" href={`${basePath}/${site}/manifest.json`}/>
+      <link
+        rel="apple-touch-icon"
+        type="image/png"
+        sizes="180x180"
+        href={`${basePath}/${site}/apple-touch-icon.png`}
+      />
 
       {/* Open Graph / SNS 用 */}
       <meta property="og:site_name" content={siteConfig.title}/>
@@ -129,7 +135,7 @@ export default function RootLayout({
       ></script>
     </head>
     <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-    <Suspense>
+    <Suspense fallback={<h1 className="sr-only">{siteConfig.title}</h1>}>
       {children}
     </Suspense>
     </body>

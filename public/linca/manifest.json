@@ -1,6 +1,7 @@
 {
   "name": "戸定梨香ちゃんの歌リスト",
   "short_name": "とじょりん歌リスト",
+  "description": "VTuber戸定梨香さんが配信で歌った曲を、曲名やタグで検索し、配信の該当箇所から再生できる歌リストです。",
   "start_url": "https://katsu1101.github.io/song-list-linca-tojou/",
   "display": "standalone",
   "background_color": "#ff0000",
@@ -15,6 +16,15 @@
       "src": "icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "戸定梨香ちゃんの歌リスト"
     }
   ],
   "protocol_handlers": [
