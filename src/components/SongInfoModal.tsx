@@ -177,7 +177,9 @@ const SongInfoModal: React.FC<{
                         <Image
                           src={service.icon}
                           alt={service.title}
-                          className="h-5 ml-2 mr-1 object-contain"
+                          width={20}
+                          height={20}
+                          className="h-5 w-auto ml-2 mr-1 object-contain"
                         />
                       )}
                       {service.title}
