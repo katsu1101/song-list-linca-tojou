@@ -15,6 +15,8 @@ export const checkVersionAndUpdateCache = async (): Promise<void> => {
       }),
     ]);
 
+    // 取得できない環境（開発時など）では、HTMLが返ってきてもエラーにしない
+    if (!buildRes.ok || !dataRes.ok) return;
     const newBuildVersion = (await buildRes.json()).version;
     const newDataVersion = (await dataRes.json()).version;
 
