@@ -1,5 +1,7 @@
 import {SongInfo, STREAMING_SERVICES, StreamingServiceKey} from "@/types";
 
+import Image from "next/image";
+
 export const MusicServiceLinks = ({
                                     isSingingVideo,
                                     songInfo,
@@ -40,10 +42,12 @@ export const MusicServiceLinks = ({
             className="ml-3 hover:opacity-80 transition-opacity"
             title={service.title}
           >
-            <img
+            <Image
               src={service.icon}
               alt={service.title}
-              className="h-5 ml-1 object-contain"
+              width={20}
+              height={20}
+              className="h-5 w-auto ml-1 object-contain"
             />
           </a>
         );
