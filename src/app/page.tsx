@@ -8,7 +8,7 @@ import {siteConfig}                             from "@/site";
 import {Song, SongInfo, YouTubeVideo}           from "@/types";
 
 import {useSearchParams}     from "next/navigation";
-import {useEffect, useState} from "react";
+import {useEffect, useState, useSyncExternalStore} from "react";
 
 
 export default function Home() {
@@ -19,7 +19,8 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>(query);
   const [songInfoMap, setSongInfoMap] = useState<Record<string, SongInfo> | null>(null);
   const [isScrolled, setIsScrolled] = useState(false); // スクロールの位置
-  const [isClient, setIsClient] = useState(false);
+  // サーバーでは false、クライアントでは true（描画後の状態更新を避ける）
+  const isClient = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [menuOpen, setMenuOpen] = useState(false)
 
   // ✅ クリック時に検索バーへジャンルをセット
@@ -73,7 +74,6 @@ export default function Home() {
   }, [songInfoMap]);
 
   useEffect(() => {
-    setIsClient(true); // クライアント側でのみ `true` にする
     // クライアントサイドでのみ実行
     if (typeof window === "undefined") return;
 
