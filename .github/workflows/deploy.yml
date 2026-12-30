@@ -3,6 +3,9 @@ name: Deploy LINCA (manual)
 on:
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -60,11 +63,10 @@ jobs:
           test -f out_linca/site-id.txt
           grep -qx "linca" out_linca/site-id.txt
 
-      - name: Publish to song-list-linca-tojou (gh-pages)
+      - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
-          personal_token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
-          external_repository: katsu1101/song-list-linca-tojou
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: ./out_linca
           enable_jekyll: false

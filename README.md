@@ -30,8 +30,8 @@ https://katsu1101.github.io/song-list-linca-tojou/
 1. リポジトリをクローン
 
 ```shell
-git clone https://github.com/katsu1101/song-list-sites
-cd song-list-sites
+git clone https://github.com/katsu1101/song-list-linca-tojou
+cd song-list-linca-tojou
 ```
 
 2. 依存関係をインストール
@@ -117,12 +117,12 @@ STREAMING_LIST_GID=
 
 ## デプロイ方法
 
-GitHub Actionsの手動実行で公開します。公開先は別リポジトリ`katsu1101/song-list-linca-tojou`の`gh-pages`ブランチです。
+GitHub Actionsの手動実行で公開します。公開先はこのリポジトリの`gh-pages`ブランチです。
 
 - アプリ全体を公開する場合：ワークフロー「Deploy LINCA (manual)」を実行
-  - ビルド結果を公開先リポジトリへ反映します
+  - ビルド結果を`gh-pages`ブランチへ反映します
 - データのみを公開する場合：ワークフロー「Deploy LINCA data (manual)」を実行
-  - `public/`内のデータファイル（songs.json、CSV、更新日時）を公開先リポジトリへ反映します
+  - `public/`内のデータファイル（songs.json、CSV、更新日時）を`gh-pages`ブランチへ反映します
 
 データを更新してから公開する場合は、先に`pnpm run generate:json`でデータを作成し、変更をコミットしてからワークフローを実行してください。
 

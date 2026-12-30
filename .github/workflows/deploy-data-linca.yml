@@ -3,11 +3,14 @@ name: Deploy LINCA data (manual)
 on:
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   deploy-data:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source (song-list-sites)
+      - name: Checkout source
         uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
@@ -38,14 +41,12 @@ jobs:
           test -f public/streaming_list.csv
           test -f public/linca/songs.json
 
-      # 外部repoの gh-pages を別フォルダにチェックアウト
-      - name: Checkout target repo (gh-pages)
+      # このリポジトリの gh-pages を別フォルダにチェックアウト
+      - name: Checkout gh-pages
         uses: actions/checkout@v5
         with:
-          repository: katsu1101/song-list-linca-tojou
           ref: gh-pages
           path: target
-          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
 
       - name: Copy data files
         run: |
