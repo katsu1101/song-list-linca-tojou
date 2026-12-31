@@ -50,7 +50,7 @@ jobs:
 
       - name: Copy data files
         run: |
-          cp public/linca/data-version.json target/data-version.json
+          cp public/linca/data-version.json target/linca/data-version.json
           cp public/songinfo.csv      target/songinfo.csv
           cp public/streaming_list.csv target/streaming_list.csv
           cp public/linca/songs.json        target/linca/songs.json
