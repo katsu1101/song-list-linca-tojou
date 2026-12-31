@@ -2,7 +2,7 @@
 allowBuilds:
   sharp: true
   unrs-resolver: true
-# 脆弱性修正版へ寄せるための指定（同じメジャー世代の中だけ）
+# 脆弱性修正版へ寄せるための指定
 overrides:
   ajv@8: ^8.18.0
   browserslist: ^4.28.7
@@ -12,3 +12,4 @@ overrides:
   webpack@5: ^5.104.1
   yaml@2: ^2.8.3
   serialize-javascript@6: ^7.0.0
+  parse5@7: ^8.0.0
