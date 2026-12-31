@@ -11,3 +11,4 @@ overrides:
   terser@5: ^5.51.3
   webpack@5: ^5.104.1
   yaml@2: ^2.8.3
+  serialize-javascript@6: ^7.0.0
