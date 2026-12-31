@@ -595,6 +595,61 @@
       "source": 3
     },
     {
+      "date": "2026/12/31 (～2027/01/01)",
+      "title": "Yume no Tojou",
+      "artist": "戸定梨香",
+      "work": "",
+      "note": "",
+      "url": "https://www.youtube.com/watch?v=zQ064R3BGGg&t=3721s",
+      "videoId": "zQ064R3BGGg",
+      "timestamp": 3721,
+      "source": 2
+    },
+    {
+      "date": "2026/12/31 (～2027/01/01)",
+      "title": "僕たちの英語物語",
+      "artist": "戸定梨香",
+      "work": "",
+      "note": "",
+      "url": "https://www.youtube.com/watch?v=zQ064R3BGGg&t=4137s",
+      "videoId": "zQ064R3BGGg",
+      "timestamp": 4137,
+      "source": 2
+    },
+    {
+      "date": "2026/12/31 (～2027/01/01)",
+      "title": "マイテルミーモー",
+      "artist": "戸定梨香",
+      "work": "",
+      "note": "",
+      "url": "https://www.youtube.com/watch?v=zQ064R3BGGg&t=4456s",
+      "videoId": "zQ064R3BGGg",
+      "timestamp": 4456,
+      "source": 2
+    },
+    {
+      "date": "2026/12/31 (～2027/01/01)",
+      "title": "チバケンサンバ",
+      "artist": "戸定梨香",
+      "work": "",
+      "note": "",
+      "url": "https://www.youtube.com/watch?v=zQ064R3BGGg&t=4773s",
+      "videoId": "zQ064R3BGGg",
+      "timestamp": 4773,
+      "source": 2
+    },
+    {
+      "date": "2026/12/31 (～2027/01/01)",
+      "title": "",
+      "artist": "",
+      "work": "",
+      "note": "",
+      "url": "",
+      "videoId": "",
+      "timestamp": 0,
+      "source": 2
+    },
+    {
       "date": "2026/12/25",
       "title": "赤鼻のトナカイ",
       "artist": "クリスマスソング",
@@ -5878,7 +5933,7 @@
   "videos": {
     "lZVK1XRxt4Q": {
       "kind": "youtube#video",
-      "etag": "4YEm3K-BBk-RkpsRznNMRu3KlKc",
+      "etag": "QFLZVCSfeYp4TiVgPiOKMNc9niY",
       "id": "lZVK1XRxt4Q",
       "snippet": {
         "publishedAt": "2026-08-25T11:00:06Z",
@@ -5937,7 +5992,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "673",
+        "viewCount": "677",
         "likeCount": "48",
         "favoriteCount": "0",
         "commentCount": "0"
@@ -5945,7 +6000,7 @@
     },
     "bcUGoF8GlKI": {
       "kind": "youtube#video",
-      "etag": "BwYGwrVwWPqaqQrBuio68XFGXps",
+      "etag": "ugZIPXWx0J-mDglr77qBmsSY27M",
       "id": "bcUGoF8GlKI",
       "snippet": {
         "publishedAt": "2026-07-04T12:00:06Z",
@@ -6010,7 +6065,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "485",
+        "viewCount": "486",
         "likeCount": "100",
         "favoriteCount": "0",
         "commentCount": "7"
@@ -6085,7 +6140,7 @@
     },
     "arR0sX8muTU": {
       "kind": "youtube#video",
-      "etag": "2JrWtnPLKNISpwdXnfDO6YNE7pk",
+      "etag": "Oqf3gnezIs5MDKtLv4XLEUsYjcg",
       "id": "arR0sX8muTU",
       "snippet": {
         "publishedAt": "2025-11-01T12:00:06Z",
@@ -6138,7 +6193,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "19071",
+        "viewCount": "19075",
         "likeCount": "229",
         "favoriteCount": "0",
         "commentCount": "26"
@@ -6146,7 +6201,7 @@
     },
     "S4pC89svKic": {
       "kind": "youtube#video",
-      "etag": "CFrCknkoUFE1BpblM-n3hSfMq9k",
+      "etag": "7jiZFkqQXrwzuFjJkzrbgb_nldo",
       "id": "S4pC89svKic",
       "snippet": {
         "publishedAt": "2025-09-14T02:00:35Z",
@@ -6222,7 +6277,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "8586",
+        "viewCount": "8588",
         "likeCount": "50",
         "favoriteCount": "0",
         "commentCount": "6"
@@ -6301,7 +6356,7 @@
     },
     "WucHdtn7gGo": {
       "kind": "youtube#video",
-      "etag": "6nWIlAXo_f3xiklqS4Pv43R-xfk",
+      "etag": "lYjknv2WPXA7dQC8YwemOTPM_iE",
       "id": "WucHdtn7gGo",
       "snippet": {
         "publishedAt": "2025-01-01T03:00:08Z",
@@ -6354,7 +6409,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2802",
+        "viewCount": "2803",
         "likeCount": "228",
         "favoriteCount": "0",
         "commentCount": "19"
@@ -6362,7 +6417,7 @@
     },
     "lQd7OfNER5E": {
       "kind": "youtube#video",
-      "etag": "6GW-udm2zztfHjvfVSxRlGo7ebg",
+      "etag": "PHrKxPoloBPP7tmvQ4gmKNZvTq0",
       "id": "lQd7OfNER5E",
       "snippet": {
         "publishedAt": "2024-07-04T12:00:07Z",
@@ -6435,7 +6490,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2773",
+        "viewCount": "2774",
         "likeCount": "309",
         "favoriteCount": "0",
         "commentCount": "16"
@@ -6529,7 +6584,7 @@
     },
     "XtUs6qTZzqg": {
       "kind": "youtube#video",
-      "etag": "qaQXI3iE5hmUwmzTqjuLWUCSLHE",
+      "etag": "4Z8NYS1Z9u6uOJWFk7B8ngeFCok",
       "id": "XtUs6qTZzqg",
       "snippet": {
         "publishedAt": "2024-04-14T11:30:07Z",
@@ -6598,7 +6653,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2118",
+        "viewCount": "2119",
         "likeCount": "249",
         "favoriteCount": "0",
         "commentCount": "9"
@@ -6818,7 +6873,7 @@
     },
     "LI2WwrPNHFU": {
       "kind": "youtube#video",
-      "etag": "nEoFsAvQlj8CU5KADFfyE1JRQM8",
+      "etag": "UHcEQE-CY1yhrNCx_QuBWkzZ6fQ",
       "id": "LI2WwrPNHFU",
       "snippet": {
         "publishedAt": "2023-04-15T03:05:07Z",
@@ -6881,7 +6936,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "8358",
+        "viewCount": "8362",
         "likeCount": "423",
         "favoriteCount": "0",
         "commentCount": "27"
@@ -6889,7 +6944,7 @@
     },
     "U8N6UH53Dds": {
       "kind": "youtube#video",
-      "etag": "OuGFEJOdQDvVKLddT3Wj3GrBWnY",
+      "etag": "ar1d668hl3nUU4xf0l0KFplsJFQ",
       "id": "U8N6UH53Dds",
       "snippet": {
         "publishedAt": "2023-04-14T10:00:09Z",
@@ -6953,7 +7008,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2788",
+        "viewCount": "2791",
         "likeCount": "197",
         "favoriteCount": "0",
         "commentCount": "24"
@@ -6961,7 +7016,7 @@
     },
     "gZ28H27_S7I": {
       "kind": "youtube#video",
-      "etag": "bCqfvsFW34yE0YA7HlnO1FDK5wk",
+      "etag": "IxFL89yQknljKAbaSmvk0uyHSfY",
       "id": "gZ28H27_S7I",
       "snippet": {
         "publishedAt": "2023-04-01T11:15:07Z",
@@ -7015,15 +7070,15 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "55378",
-        "likeCount": "533",
+        "viewCount": "55514",
+        "likeCount": "536",
         "favoriteCount": "0",
         "commentCount": "41"
       }
     },
     "8LiU-deYM-s": {
       "kind": "youtube#video",
-      "etag": "3LHofNjaRemc5ax7pe1c3E4ZM8M",
+      "etag": "-53SIsx480HNx1LEqW0mEbYQEdA",
       "id": "8LiU-deYM-s",
       "snippet": {
         "publishedAt": "2022-09-28T11:30:13Z",
@@ -7082,7 +7137,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "7851",
+        "viewCount": "7860",
         "likeCount": "373",
         "favoriteCount": "0",
         "commentCount": "27"
@@ -7214,7 +7269,7 @@
     },
     "tvqdUG5OE2I": {
       "kind": "youtube#video",
-      "etag": "br3ZPMLb_ab1P0FM26OGC7nwMwI",
+      "etag": "0GRKE-fL_cbYBXb3SvR9nHlQmbQ",
       "id": "tvqdUG5OE2I",
       "snippet": {
         "publishedAt": "2022-09-07T12:00:48Z",
@@ -7267,7 +7322,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "7463",
+        "viewCount": "7464",
         "likeCount": "412",
         "favoriteCount": "0",
         "commentCount": "29"
@@ -7275,7 +7330,7 @@
     },
     "XV_4Iu50XFI": {
       "kind": "youtube#video",
-      "etag": "o3zMvyMQ1knSYxMYanf5LEhDie8",
+      "etag": "9RITLl9jnCmOVuijPM5FnBovfLo",
       "id": "XV_4Iu50XFI",
       "snippet": {
         "publishedAt": "2022-07-24T11:00:13Z",
@@ -7328,7 +7383,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2726",
+        "viewCount": "2732",
         "likeCount": "211",
         "favoriteCount": "0",
         "commentCount": "17"
@@ -7336,7 +7391,7 @@
     },
     "9ElTZFM3txw": {
       "kind": "youtube#video",
-      "etag": "MJe_Io5DTNqJG5z9mqYPk85I8Bs",
+      "etag": "XMMIl9ST7ZsUOS4MADkIIdgdo4s",
       "id": "9ElTZFM3txw",
       "snippet": {
         "publishedAt": "2022-07-04T11:45:14Z",
@@ -7389,7 +7444,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "10034",
+        "viewCount": "10035",
         "likeCount": "199",
         "favoriteCount": "0",
         "commentCount": "12"
@@ -7518,7 +7573,7 @@
     },
     "UAMhYU9SHzo": {
       "kind": "youtube#video",
-      "etag": "Ap0vakThx8TT2QU3GNDkQKBoLYw",
+      "etag": "o5-Dvfm1I94rJ1F4-KnYuaeGt2Q",
       "id": "UAMhYU9SHzo",
       "snippet": {
         "publishedAt": "2022-04-22T03:00:11Z",
@@ -7572,14 +7627,14 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "280877",
+        "viewCount": "281038",
         "favoriteCount": "0",
         "commentCount": "371"
       }
     },
     "bkQ_UtHdX2U": {
       "kind": "youtube#video",
-      "etag": "4hujyePuvduBHFmmFyDW_r4bbBY",
+      "etag": "zl1_PUxY2rZ1MccS4lYvgNGSUQA",
       "id": "bkQ_UtHdX2U",
       "snippet": {
         "publishedAt": "2022-03-18T12:00:50Z",
@@ -7632,7 +7687,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2279",
+        "viewCount": "2281",
         "likeCount": "170",
         "favoriteCount": "0",
         "commentCount": "11"
@@ -7640,7 +7695,7 @@
     },
     "tW6lIBpI-94": {
       "kind": "youtube#video",
-      "etag": "vRcen_eWXcIKNIzD8sTCJ7SqO28",
+      "etag": "n9uHuWyMPnyyIY-UDZfG42ksvsk",
       "id": "tW6lIBpI-94",
       "snippet": {
         "publishedAt": "2022-03-14T11:30:15Z",
@@ -7700,7 +7755,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1953",
+        "viewCount": "1955",
         "likeCount": "158",
         "favoriteCount": "0",
         "commentCount": "10"
@@ -7708,7 +7763,7 @@
     },
     "3s8X3lSS940": {
       "kind": "youtube#video",
-      "etag": "mtDUzdJr1aIWE9t-pth46BTToHc",
+      "etag": "cUiNibnwaNwc5-k54_3SI1LmHo8",
       "id": "3s8X3lSS940",
       "snippet": {
         "publishedAt": "2022-03-13T18:15:07Z",
@@ -7766,7 +7821,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1980",
+        "viewCount": "1981",
         "likeCount": "147",
         "favoriteCount": "0",
         "commentCount": "16"
@@ -7774,7 +7829,7 @@
     },
     "hEA3JvnOvFQ": {
       "kind": "youtube#video",
-      "etag": "-lAIOouF1uIOQiys6WtcUVFYc1Q",
+      "etag": "e0iXYFHcHvZwsmhcgbMqwh96DUE",
       "id": "hEA3JvnOvFQ",
       "snippet": {
         "publishedAt": "2022-03-06T11:00:19Z",
@@ -7834,7 +7889,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1575",
+        "viewCount": "1576",
         "likeCount": "189",
         "favoriteCount": "0",
         "commentCount": "29"
@@ -7922,7 +7977,7 @@
     },
     "w9xYUVXxsYM": {
       "kind": "youtube#video",
-      "etag": "vyO64drVwAYzIdt45FNuiruQwsA",
+      "etag": "Ag6wVMVOLGDlRmQehMIBQ3zqrgg",
       "id": "w9xYUVXxsYM",
       "snippet": {
         "publishedAt": "2021-12-17T11:00:13Z",
@@ -7981,7 +8036,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "22326",
+        "viewCount": "22327",
         "likeCount": "753",
         "favoriteCount": "0",
         "commentCount": "56"
@@ -7989,7 +8044,7 @@
     },
     "i7Blu0Sc_a4": {
       "kind": "youtube#video",
-      "etag": "iqmd9_UxXL4A-moQiZ_Bk0R1zi8",
+      "etag": "zpW114XS8EO8hqmgAsXBnv5KTH8",
       "id": "i7Blu0Sc_a4",
       "snippet": {
         "publishedAt": "2021-04-16T20:03:17Z",
@@ -8077,7 +8132,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "3186",
+        "viewCount": "3190",
         "likeCount": "242",
         "favoriteCount": "0",
         "commentCount": "14"
@@ -8085,7 +8140,7 @@
     },
     "7Qa2D8oubMY": {
       "kind": "youtube#video",
-      "etag": "QSVdNJf5VKSRzG21LAu2yRy36LU",
+      "etag": "bx1xJMaU1RaXPhdZhL5D9tUb36U",
       "id": "7Qa2D8oubMY",
       "snippet": {
         "publishedAt": "2021-04-15T15:41:14Z",
@@ -8162,7 +8217,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "7382",
+        "viewCount": "7385",
         "likeCount": "384",
         "favoriteCount": "0",
         "commentCount": "16"
@@ -8170,7 +8225,7 @@
     },
     "XPYQJo2v_r0": {
       "kind": "youtube#video",
-      "etag": "iywX4rBONF5snoYIxfyhI_3u39s",
+      "etag": "EHOq7KbHIbhYKLHy3D7SnoyfTKc",
       "id": "XPYQJo2v_r0",
       "snippet": {
         "publishedAt": "2021-02-15T22:31:17Z",
@@ -8250,7 +8305,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "8930",
+        "viewCount": "8942",
         "likeCount": "374",
         "favoriteCount": "0",
         "commentCount": "20"
@@ -8258,7 +8313,7 @@
     },
     "I91fiV7iXAU": {
       "kind": "youtube#video",
-      "etag": "6PRfmgLFqUVwrYWCEKFZcnFl0pA",
+      "etag": "PgINorWBwQV3I6j0iGhnJ9UG-qE",
       "id": "I91fiV7iXAU",
       "snippet": {
         "publishedAt": "2020-12-31T15:00:11Z",
@@ -8324,7 +8379,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "3040",
+        "viewCount": "3041",
         "likeCount": "139",
         "favoriteCount": "0",
         "commentCount": "6"
@@ -8332,7 +8387,7 @@
     },
     "c421y_seuJ0": {
       "kind": "youtube#video",
-      "etag": "rEMyvU1lYWaRThUHj52J3im9Le0",
+      "etag": "SfiSgXbY7m2TUrBHnNuS6b84PqI",
       "id": "c421y_seuJ0",
       "snippet": {
         "publishedAt": "2020-11-06T20:23:53Z",
@@ -8405,7 +8460,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "6769",
+        "viewCount": "6772",
         "likeCount": "156",
         "favoriteCount": "0",
         "commentCount": "8"
@@ -8413,7 +8468,7 @@
     },
     "neJqtiEr_4A": {
       "kind": "youtube#video",
-      "etag": "Vk6gJWX-8CFyA7mRrurhYtrwy3E",
+      "etag": "Yyv3ds7M-Hu1no6mjvzHir4P5HY",
       "id": "neJqtiEr_4A",
       "snippet": {
         "publishedAt": "2020-10-23T10:00:13Z",
@@ -8476,7 +8531,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "905",
+        "viewCount": "906",
         "likeCount": "55",
         "favoriteCount": "0",
         "commentCount": "3"
@@ -8484,7 +8539,7 @@
     },
     "7SCdNaOGoSM": {
       "kind": "youtube#video",
-      "etag": "zdebPQm6A_GuFifPtVBTteYDlK4",
+      "etag": "Y4pLQCF8DJLIry9IdA3i1AL-lYk",
       "id": "7SCdNaOGoSM",
       "snippet": {
         "publishedAt": "2020-10-20T19:31:48Z",
@@ -8550,7 +8605,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "5324",
+        "viewCount": "5330",
         "likeCount": "177",
         "favoriteCount": "0",
         "commentCount": "12"
@@ -8558,7 +8613,7 @@
     },
     "UGeQtPbp6bc": {
       "kind": "youtube#video",
-      "etag": "2JjOdxS7ieh4nOXCRxDsh5MKtXA",
+      "etag": "P5Yq_bEkIaIoSrx0szrP_44wxsA",
       "id": "UGeQtPbp6bc",
       "snippet": {
         "publishedAt": "2020-09-30T12:00:19Z",
@@ -8620,7 +8675,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "3223",
+        "viewCount": "3224",
         "likeCount": "150",
         "favoriteCount": "0",
         "commentCount": "8"
@@ -8628,7 +8683,7 @@
     },
     "x41mLZYsUkA": {
       "kind": "youtube#video",
-      "etag": "7Y-KJw0qk6rydpAhUgplwYey25g",
+      "etag": "sD03z7X6SjOc0no6ALiq73vvPyQ",
       "id": "x41mLZYsUkA",
       "snippet": {
         "publishedAt": "2020-09-22T01:00:01Z",
@@ -8706,7 +8761,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "7214",
+        "viewCount": "7219",
         "likeCount": "267",
         "favoriteCount": "0",
         "commentCount": "15"
@@ -8714,7 +8769,7 @@
     },
     "ON2eStO7YXc": {
       "kind": "youtube#video",
-      "etag": "10_NIul2z1llK93rvssKxtDFW8U",
+      "etag": "gngLbvnhR0RdQt4d5o6K5HQ4yHM",
       "id": "ON2eStO7YXc",
       "snippet": {
         "publishedAt": "2020-05-29T22:01:52Z",
@@ -8789,7 +8844,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "8580",
+        "viewCount": "8581",
         "likeCount": "335",
         "favoriteCount": "0",
         "commentCount": "24"
@@ -8797,7 +8852,7 @@
     },
     "tPwXqrts61w": {
       "kind": "youtube#video",
-      "etag": "FKNrldtLqN57LTy__wbr1uMNv2E",
+      "etag": "mguvX3I9xJO6GFssWklStzOBqw4",
       "id": "tPwXqrts61w",
       "snippet": {
         "publishedAt": "2020-04-26T19:06:56Z",
@@ -8878,7 +8933,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "838",
+        "viewCount": "839",
         "likeCount": "53",
         "favoriteCount": "0",
         "commentCount": "6"
@@ -8886,7 +8941,7 @@
     },
     "U9zhM2xgH78": {
       "kind": "youtube#video",
-      "etag": "zfT8aO1y1OFx3kai587pvQgDXrw",
+      "etag": "TtSfXB0RdF_9f1WutBmo-dOOVmM",
       "id": "U9zhM2xgH78",
       "snippet": {
         "publishedAt": "2020-04-24T21:19:41Z",
@@ -8961,7 +9016,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1827",
+        "viewCount": "1829",
         "likeCount": "80",
         "favoriteCount": "0",
         "commentCount": "8"
@@ -9289,7 +9344,7 @@
     },
     "3VOYLwEL2IM": {
       "kind": "youtube#video",
-      "etag": "YDGv-pVIDQZWAtRSqcsB4kXkUNs",
+      "etag": "DmQf2JG2xw02cpWj80vLGRkLoho",
       "id": "3VOYLwEL2IM",
       "snippet": {
         "publishedAt": "2026-10-02T10:03:46Z",
@@ -9601,7 +9656,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "131",
+        "viewCount": "132",
         "likeCount": "4",
         "favoriteCount": "0",
         "commentCount": "0"
@@ -9609,7 +9664,7 @@
     },
     "Stc86MG0frk": {
       "kind": "youtube#video",
-      "etag": "Nf4YsfLF_6M46a_50fp0R1r0Ge0",
+      "etag": "6_8sJv_5OZzGxdMTuv4joh3jj_4",
       "id": "Stc86MG0frk",
       "snippet": {
         "publishedAt": "2026-09-29T10:05:10Z",
@@ -9921,7 +9976,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "266",
+        "viewCount": "278",
         "likeCount": "8",
         "favoriteCount": "0",
         "commentCount": "0"
@@ -9929,7 +9984,7 @@
     },
     "DCxJ0Ww1YDc": {
       "kind": "youtube#video",
-      "etag": "epkrj7hOTXmajvz5npXDGs8RzRE",
+      "etag": "cFfYiQSvCz4aSbS92wVDztFr7k8",
       "id": "DCxJ0Ww1YDc",
       "snippet": {
         "publishedAt": "2026-05-24T10:05:36Z",
@@ -10241,49 +10296,130 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "244",
+        "viewCount": "245",
         "likeCount": "9",
         "favoriteCount": "0",
         "commentCount": "0"
       }
     },
+    "zQ064R3BGGg": {
+      "kind": "youtube#video",
+      "etag": "KIhlYIjxOYDqvzATmTA2il2h8WQ",
+      "id": "zQ064R3BGGg",
+      "snippet": {
+        "publishedAt": "2026-12-31T08:54:56Z",
+        "channelId": "UCeUxaSLRzywNh8v78SDKP8A",
+        "title": "大晦日だよ！全員集合！祝いだ祝いだあああああ！【カウントダウン】",
+        "description": "カウントダウン配信をします！！\n①出席確認発表\n②年越しそば＆ラブリングさんのごちそうをいただく\nいただいている天ぷらセット＆ごちそうセット\n🍽LOVERING KITCHENさん\nhttps://x.com/cafe_love_ring\n③ラーメンストッパー使う\n④カウントダウン\n⑤2027年オリジナル曲歌う\n\nこの5つで楽しもうぜえええええええええええええ🐨🎀\n\n\n🐨🎀￤ファンクラブ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nとじょりんのファンクラブ（ファンティア）があるの🐶🌟\n０円(無料）～の７コースがずらっと揃っています。\n応援がとてもとてもとっても励みになります。\n月に１度のお名前コールでは、希望者さんのお宅訪問（X)あり🐻💛\nいつもどうもありがとう🐈💓\n\n☄戸定梨香ファンティア\nhttps://fantia.jp/fanclubs/70005\n\n\n🐨🎀￤オススメグッズ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nアパレル中心👘\nとじょりんがいっぱい（SUZURI）\nhttps://suzuri.jp/lincatojou\n\nとじょりんのLINEスタンプ🐨🎀\nhttps://store.line.me/stickershop/product/20411879/ja?from=sticker\n\n梨香初のオリジナルCD🎤💓\nhttps://ase-store.com/items/67a347059d5f2b0261b0525d\n\n\n🐨🎀￤メンバーシップ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🐨戸定梨香のメンバーシップ🐨\n「とじょりんワールドにゃ！」\n入ってくださりどうもありがとうなの🐈💞\nhttps://www.youtube.com/channel/UCeUxaSLRzywNh8v78SDKP8A/join\n\n■専用のバッジ、絵文字スタンプが使用できるよ！\n■メンバーシップ限定ライブ配信もあるよ！\n\n\n🐨🎀￤コンビニプリント\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🎀🐨全国のローソンプリント＆ファミマプリント🐨🎀\n❥L判300円　2L判500円　A4判1000円\n店内にあるマルチコピー機「ローソンプリント」「ファミマプリント」から印刷してね💕\n\nファミマプリント\nhttps://famima-print.family.co.jp/search?s=%E6%88%B8%E5%AE%9A%E6%A2%A8%E9%A6%99\n\nローソンプリント\nhttps://lawson-print.com/products/categories/artstone-entertainment\n\n\n🐨🎀￤その他\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n「ちばサイクルール」をしっかり守ろうね！\n【3分間動画】交通安全PR「松戸警察、松戸東警察からのお願いです！」\nhttps://www.youtube.com/watch?v=2eSdrs9Svvs\n\n警察署長とお友達！？　ご当地キャラクターとＶＴｕｂｅｒが松戸トーク　\n戸定梨香×ばけごろう　【ちばドル図鑑】（１５）\nhttps://www.chibanippo.co.jp/news/local/816849\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n配信後には、感想をコメント残してね🐈🌟\n\nファンアート：#とじょりんアート\nファンネーム：#とじょみん\nグッズお迎え：#とじょりんグッズ\nご当地クッキング：#とじょりんクッキング\n千葉ご紹介：#とじょりん特派員\nガンダム：#とじょみんとガンダム\n推しマーク：🐨🎀\n推しカラー：赤をふりふり\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n所属事務所 ASE（VASE）\nhttps://www.vase.tokyo/\n\nASEグッズ販売\nhttps://ase-store.com/\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nとじょみんだいすき(/ω＼)💖",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/zQ064R3BGGg/default.jpg?v=6b361862",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/zQ064R3BGGg/mqdefault.jpg?v=6b361862",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/zQ064R3BGGg/hqdefault.jpg?v=6b361862",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/zQ064R3BGGg/sddefault.jpg?v=6b361862",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/zQ064R3BGGg/maxresdefault.jpg?v=6b361862",
+            "width": 1280,
+            "height": 720
+          },
+          "fhd": {
+            "url": "https://i.ytimg.com/vi/zQ064R3BGGg/fhddefault.jpg?v=6b361862",
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "channelTitle": "戸定梨香【ASE】千葉県ご当地VTuber",
+        "tags": [
+          "カウントダウン",
+          "生",
+          "ライブ",
+          "配信",
+          "VTuber",
+          "かわいい",
+          "アイドル",
+          "千葉県",
+          "ご当地",
+          "ブイチューバー",
+          "歌",
+          "オリジナル曲"
+        ],
+        "categoryId": "10",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "ja",
+        "localized": {
+          "title": "大晦日だよ！全員集合！祝いだ祝いだあああああ！【カウントダウン】",
+          "description": "カウントダウン配信をします！！\n①出席確認発表\n②年越しそば＆ラブリングさんのごちそうをいただく\nいただいている天ぷらセット＆ごちそうセット\n🍽LOVERING KITCHENさん\nhttps://x.com/cafe_love_ring\n③ラーメンストッパー使う\n④カウントダウン\n⑤2027年オリジナル曲歌う\n\nこの5つで楽しもうぜえええええええええええええ🐨🎀\n\n\n🐨🎀￤ファンクラブ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nとじょりんのファンクラブ（ファンティア）があるの🐶🌟\n０円(無料）～の７コースがずらっと揃っています。\n応援がとてもとてもとっても励みになります。\n月に１度のお名前コールでは、希望者さんのお宅訪問（X)あり🐻💛\nいつもどうもありがとう🐈💓\n\n☄戸定梨香ファンティア\nhttps://fantia.jp/fanclubs/70005\n\n\n🐨🎀￤オススメグッズ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nアパレル中心👘\nとじょりんがいっぱい（SUZURI）\nhttps://suzuri.jp/lincatojou\n\nとじょりんのLINEスタンプ🐨🎀\nhttps://store.line.me/stickershop/product/20411879/ja?from=sticker\n\n梨香初のオリジナルCD🎤💓\nhttps://ase-store.com/items/67a347059d5f2b0261b0525d\n\n\n🐨🎀￤メンバーシップ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🐨戸定梨香のメンバーシップ🐨\n「とじょりんワールドにゃ！」\n入ってくださりどうもありがとうなの🐈💞\nhttps://www.youtube.com/channel/UCeUxaSLRzywNh8v78SDKP8A/join\n\n■専用のバッジ、絵文字スタンプが使用できるよ！\n■メンバーシップ限定ライブ配信もあるよ！\n\n\n🐨🎀￤コンビニプリント\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🎀🐨全国のローソンプリント＆ファミマプリント🐨🎀\n❥L判300円　2L判500円　A4判1000円\n店内にあるマルチコピー機「ローソンプリント」「ファミマプリント」から印刷してね💕\n\nファミマプリント\nhttps://famima-print.family.co.jp/search?s=%E6%88%B8%E5%AE%9A%E6%A2%A8%E9%A6%99\n\nローソンプリント\nhttps://lawson-print.com/products/categories/artstone-entertainment\n\n\n🐨🎀￤その他\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n「ちばサイクルール」をしっかり守ろうね！\n【3分間動画】交通安全PR「松戸警察、松戸東警察からのお願いです！」\nhttps://www.youtube.com/watch?v=2eSdrs9Svvs\n\n警察署長とお友達！？　ご当地キャラクターとＶＴｕｂｅｒが松戸トーク　\n戸定梨香×ばけごろう　【ちばドル図鑑】（１５）\nhttps://www.chibanippo.co.jp/news/local/816849\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n配信後には、感想をコメント残してね🐈🌟\n\nファンアート：#とじょりんアート\nファンネーム：#とじょみん\nグッズお迎え：#とじょりんグッズ\nご当地クッキング：#とじょりんクッキング\n千葉ご紹介：#とじょりん特派員\nガンダム：#とじょみんとガンダム\n推しマーク：🐨🎀\n推しカラー：赤をふりふり\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n所属事務所 ASE（VASE）\nhttps://www.vase.tokyo/\n\nASEグッズ販売\nhttps://ase-store.com/\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nとじょみんだいすき(/ω＼)💖"
+        },
+        "defaultAudioLanguage": "ja"
+      },
+      "contentDetails": {
+        "duration": "PT1H31M16S",
+        "dimension": "2d",
+        "definition": "sd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "497",
+        "likeCount": "67",
+        "favoriteCount": "0",
+        "commentCount": "2"
+      }
+    },
     "JWYz07LMh6E": {
       "kind": "youtube#video",
-      "etag": "TqI86YuEjUZFvedPBiW9XQ7NiWk",
+      "etag": "KlkhBnnTlifJS7S3d-cVyOrDkTg",
       "id": "JWYz07LMh6E",
       "snippet": {
-        "publishedAt": "2026-12-25T09:21:55Z",
+        "publishedAt": "2026-12-26T08:51:24Z",
         "channelId": "UCeUxaSLRzywNh8v78SDKP8A",
         "title": "Oh歌枠🎄🌟【千葉県ご当地VTuber】",
         "description": "#クリスマス  #メリクリ #歌枠 \nメリークリスマス🎂🍗💕\n\n🎅とじょりんりんクリスマス2026\n缶バッジ＆下敷き残り数点あるよっ❣\nhttps://ase-store.com/items/6b216b4bf9dbbfd9c1d61262\n\n\n🐨🎀￤ファンクラブ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nとじょりんのファンクラブ（ファンティア）があるの🐶🌟\n０円(無料）～の７コースがずらっと揃っています。\n応援がとてもとてもとっても励みになります。\n月に１度のお名前コールでは、希望者さんのお宅訪問（X)あり🐻💛\nいつもどうもありがとう🐈💓\n\n☄戸定梨香ファンティア\nhttps://fantia.jp/fanclubs/70005\n\n\n🐨🎀￤オススメグッズ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nアパレル中心👘\nとじょりんがいっぱい（SUZURI）\nhttps://suzuri.jp/lincatojou\n\nとじょりんのLINEスタンプ🐨🎀\nhttps://store.line.me/stickershop/product/20411879/ja?from=sticker\n\n梨香初のオリジナルCD🎤💓\nhttps://ase-store.com/items/67a347059d5f2b0261b0525d\n\n\n🐨🎀￤メンバーシップ\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🐨戸定梨香のメンバーシップ🐨\n「とじょりんワールドにゃ！」\n入ってくださりどうもありがとうなの🐈💞\nhttps://www.youtube.com/channel/UCeUxaSLRzywNh8v78SDKP8A/join\n\n■専用のバッジ、絵文字スタンプが使用できるよ！\n■メンバーシップ限定ライブ配信もあるよ！\n\n\n🐨🎀￤コンビニプリント\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🎀🐨全国のローソンプリント＆ファミマプリント🐨🎀\n❥L判300円　2L判500円　A4判1000円\n店内にあるマルチコピー機「ローソンプリント」「ファミマプリント」から印刷してね💕\n\nファミマプリント\nhttps://famima-print.family.co.jp/search?s=%E6%88%B8%E5%AE%9A%E6%A2%A8%E9%A6%99\n\nローソンプリント\nhttps://lawson-print.com/products/categories/artstone-entertainment\n\n\n🐨🎀￤その他\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n「ちばサイクルール」をしっかり守ろうね！\n【3分間動画】交通安全PR「松戸警察、松戸東警察からのお願いです！」\nhttps://www.youtube.com/watch?v=2eSdrs9Svvs\n\n警察署長とお友達！？　ご当地キャラクターとＶＴｕｂｅｒが松戸トーク　\n戸定梨香×ばけごろう　【ちばドル図鑑】（１５）\nhttps://www.chibanippo.co.jp/news/local/816849\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n配信後には、感想をコメント残してね🐈🌟\n\nファンアート：#とじょりんアート\nファンネーム：#とじょみん\nグッズお迎え：#とじょりんグッズ\nご当地クッキング：#とじょりんクッキング\n千葉ご紹介：#とじょりん特派員\nガンダム：#とじょみんとガンダム\n推しマーク：🐨🎀\n推しカラー：赤をふりふり\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n所属事務所 ASE（VASE）\nhttps://www.vase.tokyo/\n\nASEグッズ販売\nhttps://ase-store.com/\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\nとじょみんだいすき(/ω＼)💖",
         "thumbnails": {
           "default": {
-            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/default.jpg?v=6b2e35b5",
+            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/default.jpg",
             "width": 120,
             "height": 90
           },
           "medium": {
-            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/mqdefault.jpg?v=6b2e35b5",
+            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/mqdefault.jpg",
             "width": 320,
             "height": 180
           },
           "high": {
-            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/hqdefault.jpg?v=6b2e35b5",
+            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/hqdefault.jpg",
             "width": 480,
             "height": 360
           },
           "standard": {
-            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/sddefault.jpg?v=6b2e35b5",
+            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/sddefault.jpg",
             "width": 640,
             "height": 480
           },
           "maxres": {
-            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/maxresdefault.jpg?v=6b2e35b5",
+            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/maxresdefault.jpg",
             "width": 1280,
             "height": 720
           },
           "fhd": {
-            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/fhddefault.jpg?v=6b2e35b5",
+            "url": "https://i.ytimg.com/vi/JWYz07LMh6E/fhddefault.jpg",
             "width": 1920,
             "height": 1080
           }
@@ -10311,24 +10447,30 @@
         "defaultAudioLanguage": "ja"
       },
       "contentDetails": {
-        "duration": "PT1H36M8S",
+        "duration": "PT1H36M15S",
         "dimension": "2d",
-        "definition": "sd",
+        "definition": "hd",
         "caption": "false",
         "licensedContent": false,
+        "regionRestriction": {
+          "blocked": [
+            "BY",
+            "RU"
+          ]
+        },
         "contentRating": {},
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "226",
-        "likeCount": "61",
+        "viewCount": "531",
+        "likeCount": "73",
         "favoriteCount": "0",
         "commentCount": "1"
       }
     },
     "saXh-a7sQcg": {
       "kind": "youtube#video",
-      "etag": "5Y3nFIHqh4gp3qNiB1rPMqrbD68",
+      "etag": "E_VDyvCl08djI62IorY6BeuvDes",
       "id": "saXh-a7sQcg",
       "snippet": {
         "publishedAt": "2026-12-25T07:08:47Z",
@@ -10394,7 +10536,7 @@
         "dimension": "2d",
         "definition": "hd",
         "caption": "false",
-        "licensedContent": true,
+        "licensedContent": false,
         "regionRestriction": {
           "blocked": [
             "RU"
@@ -10404,15 +10546,15 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "617",
-        "likeCount": "68",
+        "viewCount": "642",
+        "likeCount": "69",
         "favoriteCount": "0",
         "commentCount": "1"
       }
     },
     "XSmjzEb_vRo": {
       "kind": "youtube#video",
-      "etag": "dEfDwyaOn2lEwB1CtsBmTgOEJNE",
+      "etag": "nsP8CiUdjjTEEiGRkmlXNjux0ss",
       "id": "XSmjzEb_vRo",
       "snippet": {
         "publishedAt": "2026-07-08T12:00:06Z",
@@ -10471,7 +10613,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "470",
+        "viewCount": "474",
         "likeCount": "110",
         "favoriteCount": "0",
         "commentCount": "3"
@@ -10805,7 +10947,7 @@
     },
     "YvryxRx8Mdg": {
       "kind": "youtube#video",
-      "etag": "vj57JwRf0fImteWctRAZRek2fGw",
+      "etag": "rCsl7La7e06ECLCoWY6nVoS9418",
       "id": "YvryxRx8Mdg",
       "snippet": {
         "publishedAt": "2026-04-16T13:00:06Z",
@@ -10901,7 +11043,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "2153",
+        "viewCount": "2201",
         "likeCount": "119",
         "favoriteCount": "0",
         "commentCount": "8"
@@ -11141,7 +11283,7 @@
     },
     "ynBLLT_eC7Q": {
       "kind": "youtube#video",
-      "etag": "_Z1UoOkT7tRUZV9omrayDi_qUEE",
+      "etag": "pXELEoVdQdbU-hwKHDBGpExrrhI",
       "id": "ynBLLT_eC7Q",
       "snippet": {
         "publishedAt": "2025-12-31T16:22:01Z",
@@ -11205,7 +11347,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "417",
+        "viewCount": "418",
         "likeCount": "103",
         "favoriteCount": "0",
         "commentCount": "0"
@@ -11595,7 +11737,7 @@
     },
     "u1EtGFtC9lk": {
       "kind": "youtube#video",
-      "etag": "GDNoQU7P9zeCs46lXcKaIWVVTMQ",
+      "etag": "JwEUz1UAUQQLD-UYPcZ9p-qMFJ0",
       "id": "u1EtGFtC9lk",
       "snippet": {
         "publishedAt": "2025-07-05T13:00:06Z",
@@ -11663,7 +11805,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1702",
+        "viewCount": "1703",
         "likeCount": "195",
         "favoriteCount": "0",
         "commentCount": "4"
@@ -11970,7 +12112,7 @@
     },
     "Ov0uQA-ux0c": {
       "kind": "youtube#video",
-      "etag": "9m0qlSNqbHADq2IblCXWlx-VLvI",
+      "etag": "6FgR3auFojTjqi0cYDAe8EMCynM",
       "id": "Ov0uQA-ux0c",
       "snippet": {
         "publishedAt": "2025-04-15T01:52:44Z",
@@ -12042,7 +12184,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "17240",
+        "viewCount": "17290",
         "likeCount": "341",
         "favoriteCount": "0",
         "commentCount": "15"
@@ -12411,7 +12553,7 @@
     },
     "mhMt_vJPWk0": {
       "kind": "youtube#video",
-      "etag": "3t-Q20MXBJuCDcFjlcCIt_Utfrc",
+      "etag": "KVNUlJ5tU_mMEoeEmKQf4K4dEJc",
       "id": "mhMt_vJPWk0",
       "snippet": {
         "publishedAt": "2024-11-24T06:14:36Z",
@@ -12452,7 +12594,8 @@
         "localized": {
           "title": "【松戸イベント】20分ライブ出演を一挙公開🐨🎀",
           "description": "2024.11.16（土）新酒フェスタwithコンテンツ体験＆ショー\n＠千葉県松戸市・西口公園で行われたイベントで、戸定梨香が出演させていただきました🐯💕\n遊びにいらしてくださったとじょみん、どうもありがとうございました🎵\nその日は特別なスタジオからお送りさせていただいたの、とっても嬉しかったよぉぉおおおおお❣❣❣\n\n最初から最後までをメンシプで公開します(*ﾉωﾉ)🌟"
-        }
+        },
+        "defaultAudioLanguage": "ja"
       },
       "contentDetails": {
         "duration": "PT21M2S",
@@ -12624,7 +12767,7 @@
     },
     "hsgO2LN9CFQ": {
       "kind": "youtube#video",
-      "etag": "bKkxvX005EnZYjSgMfDoyW72gKI",
+      "etag": "ZM7wtxMIcl93dodhcSgZxi_jmKI",
       "id": "hsgO2LN9CFQ",
       "snippet": {
         "publishedAt": "2024-07-27T15:24:50Z",
@@ -12707,7 +12850,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1816",
+        "viewCount": "1817",
         "likeCount": "141",
         "favoriteCount": "0",
         "commentCount": "2"
@@ -12775,7 +12918,7 @@
     },
     "Kp3fODfTZuA": {
       "kind": "youtube#video",
-      "etag": "SCkPgiwbzJ8kpji1SsLTgavKWaw",
+      "etag": "zweYlrI_JiW6mnGU35c8YLGoERQ",
       "id": "Kp3fODfTZuA",
       "snippet": {
         "publishedAt": "2024-07-05T03:06:47Z",
@@ -12845,7 +12988,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "4045",
+        "viewCount": "4046",
         "likeCount": "930",
         "favoriteCount": "0",
         "commentCount": "6"
@@ -12934,7 +13077,7 @@
     },
     "ghnta1lK2OQ": {
       "kind": "youtube#video",
-      "etag": "RvAeW-FKZGVILHsQi3PulXdViII",
+      "etag": "bHioeg0JQvPIhBZ0soYFAtMOi_g",
       "id": "ghnta1lK2OQ",
       "snippet": {
         "publishedAt": "2024-06-29T13:33:58Z",
@@ -12987,7 +13130,8 @@
         "localized": {
           "title": "【#ありがとう新京成ラッピング電車】1年間無事に運行できました😿💓想い出をたくさんありがとう🚊🌟",
           "description": "2023.6/30～2024.6.29\n1年間の新京成電鉄ラッピング電車が終了しました❣❣\n心からありがとうございました。\n\n新京成電鉄\nhttps://www.shinkeisei.co.jp/\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🎂梨香おすすめグッズ🎂\n\nとじょりんのLINEスタンプ🐨🎀\nhttps://store.line.me/stickershop/product/20411879/ja?from=sticker\n\nオリジナルCD🎤💓\nhttps://vase.booth.pm/items/5500777\n\nむぅむぅ生誕グッズ2024🦕💕\nhttps://vase.booth.pm/items/5802078\n\nアパレル関係はSUZURIにあるよ👘\n『とじょりんがいっぱい』\nhttps://suzuri.jp/lincatojou\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🐨戸定梨香のメンバーシップ🐨\n「とじょりんワールドにゃ！」\n入ってくださりどうもありがとうなの🐈💞\nhttps://www.youtube.com/channel/UCeUxaSLRzywNh8v78SDKP8A/join\n\n■専用のバッジ、絵文字スタンプが使用できるよ！\n■メンバーシップ限定ライブ配信もあるよ！\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n「ちばサイクルール」をしっかり守ろうね！\n【3分間動画】交通安全PR「松戸警察、松戸東警察からのお願いです！」\nhttps://www.youtube.com/watch?v=2eSdrs9Svvs\n\n警察署長とお友達！？　ご当地キャラクターとＶＴｕｂｅｒが松戸トーク　\n戸定梨香×ばけごろう　【ちばドル図鑑】（１５）\nhttps://www.chibanippo.co.jp/news/local/816849\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n配信後には、感想をコメント残してね🐈🌟\n\nファンアート：#とじょりんアート\nファンネーム：#とじょみん\nグッズお迎え：#とじょりんグッズ\nご当地クッキング：#とじょりんクッキング\n千葉ご紹介：#とじょりん特派員\n推しマーク：🐨🎀\n推しカラー：赤をふりふり\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🐨戸定梨香🐨\nφX(旧Twitter）\nhttps://twitter.com/tojou_linca\nφYouTube\nhttps://www.youtube.com/channel/UCeUxaSLRzywNh8v78SDKP8A?sub_confirmation=1\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n所属事務所 VASE\nhttps://www.vase.tokyo/\n\nVASEグッズ販売\nhttps://vase.booth.pm/\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🎀🐨全国のローソンプリント＆ファミマプリント🐨🎀\n❥L判300円　2L判500円　A4判1000円\n店内にあるマルチコピー機「ローソンプリント」「ファミマプリント」から印刷してね💕\n\nファミマプリント\nVASE　https://fp.famima.com/vtuber/vase-59tnz\n\nローソンプリント\nVASE　https://lawson-print.com/products/categories/vase\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n🎀🐨VASEオフィシャルグッズ🐨🎀\n\n梨香にプレゼントできちゃうんだって❣❣(*ﾉωﾉ)🌠🌠💖\n届いたらXで載せさせていただいているよ🌟\nhttps://vase.booth.pm/items/3848380\n\n❥抱き枕カバー\nhttps://vase.booth.pm/items/5856121\n❥アクリルキーホルダー\nhttps://vase.booth.pm/items/2254828\n❥フォトアルバム\nhttps://vase.booth.pm/items/5240734\n❥キャンバスアート\nhttps://vase.booth.pm/items/4863080\n❥梨香＆むぅむぅマグカップ\nhttps://vase.booth.pm/items/3337279\n❥梨香とV2トーク（マンツーマントークなの♪）\nhttps://vase.booth.pm/items/5219205\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈\n\n使用ありがとうございます🌟\nわんコメ：https://onecomme.com/\n\n⋈ －－－－－－－－－－－－－－－－－－－－－⋈"
-        }
+        },
+        "defaultAudioLanguage": "ja"
       },
       "contentDetails": {
         "duration": "PT2H8M20S",
@@ -12999,7 +13143,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1236",
+        "viewCount": "1239",
         "likeCount": "316",
         "favoriteCount": "0",
         "commentCount": "7"
@@ -13556,7 +13700,7 @@
     },
     "fjTGIIBTLWY": {
       "kind": "youtube#video",
-      "etag": "DtuQdkQvPSvK0JhUpJYeYxCwUDg",
+      "etag": "943ieYwS8lHzGJN2UO3ViGtCqxg",
       "id": "fjTGIIBTLWY",
       "snippet": {
         "publishedAt": "2024-03-09T15:21:02Z",
@@ -13621,7 +13765,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1251",
+        "viewCount": "1252",
         "likeCount": "128",
         "favoriteCount": "0",
         "commentCount": "3"
@@ -14051,7 +14195,7 @@
     },
     "i3u917hGMvM": {
       "kind": "youtube#video",
-      "etag": "D4HAwj7P-LcdlnhURMm-qPMN2CQ",
+      "etag": "ojYH8OjmA7vo5HPPGCCghmNoUXg",
       "id": "i3u917hGMvM",
       "snippet": {
         "publishedAt": "2023-10-27T01:56:44Z",
@@ -14104,7 +14248,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "538",
+        "viewCount": "539",
         "likeCount": "152",
         "favoriteCount": "0",
         "commentCount": "5"
@@ -14390,7 +14534,7 @@
     },
     "8gy2jJsP0Yg": {
       "kind": "youtube#video",
-      "etag": "fVzSwz8Lo7KIsJR3Gq5TYgwo25s",
+      "etag": "ycJ78lxeH7w2lYyrKNZJuS_m7a0",
       "id": "8gy2jJsP0Yg",
       "snippet": {
         "publishedAt": "2023-06-22T10:47:40Z",
@@ -14523,7 +14667,7 @@
     },
     "V-OKw_3-wzc": {
       "kind": "youtube#video",
-      "etag": "6uFfoLia4BgD5K5uO6UAO1q8vqY",
+      "etag": "Xvz7I-A9PTQ2vZw0X-81-qi8Jkk",
       "id": "V-OKw_3-wzc",
       "snippet": {
         "publishedAt": "2023-05-28T04:21:03Z",
@@ -14582,7 +14726,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1337",
+        "viewCount": "1339",
         "likeCount": "123",
         "favoriteCount": "0",
         "commentCount": "0"
@@ -15182,7 +15326,7 @@
     },
     "PO3KrMbmqkY": {
       "kind": "youtube#video",
-      "etag": "6JEg66O6WsdF4UPil8jlpBYRRrU",
+      "etag": "4gzJG5GNtM771HMNcR5zgXy8DqY",
       "id": "PO3KrMbmqkY",
       "snippet": {
         "publishedAt": "2022-04-14T13:43:19Z",
@@ -15255,15 +15399,15 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "5215",
-        "likeCount": "388",
+        "viewCount": "5217",
+        "likeCount": "387",
         "favoriteCount": "0",
         "commentCount": "10"
       }
     },
     "GDCew9WE_FM": {
       "kind": "youtube#video",
-      "etag": "P5lhKAJAEGaPshSJNSlO15dcy5U",
+      "etag": "0LPGDoBWqoRGdL6Jr9MS0frHBAA",
       "id": "GDCew9WE_FM",
       "snippet": {
         "publishedAt": "2021-12-25T13:15:41Z",
@@ -15314,7 +15458,7 @@
         "viewCount": "7530",
         "likeCount": "1266",
         "favoriteCount": "0",
-        "commentCount": "25"
+        "commentCount": "24"
       }
     },
     "rdS84d7Qjj0": {
@@ -15524,7 +15668,7 @@
     },
     "e7fopGa2-3U": {
       "kind": "youtube#video",
-      "etag": "gg4WrXpUSmkc9-OT0Ld65vetfjk",
+      "etag": "e4xOcPrW1KoMh8_Q12sbi_UhV-0",
       "id": "e7fopGa2-3U",
       "snippet": {
         "publishedAt": "2021-02-14T23:53:03Z",
@@ -15591,7 +15735,7 @@
         "projection": "rectangular"
       },
       "statistics": {
-        "viewCount": "1221",
+        "viewCount": "1222",
         "likeCount": "91",
         "favoriteCount": "0",
         "commentCount": "4"
