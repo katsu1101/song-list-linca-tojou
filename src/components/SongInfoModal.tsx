@@ -1,9 +1,8 @@
-import GenreBadge                   from "@/components/GenreBadge";
-import OpEdBadge                    from "@/components/OpEdBadge";
-import {Song}                       from "@/types";
-import React, { useRef, useEffect } from "react";
-import { Search }                   from "lucide-react"; // アイコンをインポート（lucide-reactを使用）
-import { X } from "lucide-react"; // アイコンをインポート
+import {GenreBadge, OpEdBadge}                         from "@/components";
+import {Song, STREAMING_SERVICES, StreamingServiceKey} from "@/types";
+import {Search, X}                                     from "lucide-react"; // アイコンをインポート（lucide-reactを使用） // アイコンをインポート
+import Image                                           from "next/image";
+import React, {useEffect, useRef}                      from "react";
 
 /**
  * 曲情報モーダル
@@ -12,7 +11,7 @@ const SongInfoModal: React.FC<{
   song: Song;
   onClose: () => void;
   onTextSearch: (q: string) => void;
-}> = ({ song, onClose, onTextSearch }) => {
+}> = ({song, onClose, onTextSearch}) => {
   const infoRef = useRef<HTMLDivElement>(null);
 
   const handleSearch = (q: string) => {
@@ -34,16 +33,23 @@ const SongInfoModal: React.FC<{
     };
   }, [onClose]);
 
+  // マスタのエントリ一覧を取得
+  const services = Object.entries(STREAMING_SERVICES) as [
+    StreamingServiceKey,
+    (typeof STREAMING_SERVICES)[StreamingServiceKey]
+  ][];
+
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
       <div
         ref={infoRef}
         className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-2xl w-full max-w-lg md:max-w-xl max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-100"
       >
-        <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-white border-b pb-2 flex justify-between items-center">
+        <h2
+          className="text-xl font-bold mb-4 text-gray-900 dark:text-white border-b pb-2 flex justify-between items-center">
           曲の詳細情報
           <button onClick={onClose} className="text-gray-500 hover:text-red-500">
-            <X size={24} />
+            <X size={24}/>
           </button>
         </h2>
 
@@ -87,7 +93,7 @@ const SongInfoModal: React.FC<{
                   className="ml-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
                   onClick={() => handleSearch(song.info?.work || '')}
                 >
-                  <Search size={16} />
+                  <Search size={16}/>
                 </button>
               </td>
             </tr>
@@ -114,7 +120,7 @@ const SongInfoModal: React.FC<{
                   className="ml-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
                   onClick={() => handleSearch(song.info?.lyricist || '')}
                 >
-                  <Search size={16} />
+                  <Search size={16}/>
                 </button>
               </td>
             </tr>
@@ -129,7 +135,7 @@ const SongInfoModal: React.FC<{
                   className="ml-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
                   onClick={() => handleSearch(song.info?.composer || '')}
                 >
-                  <Search size={16} />
+                  <Search size={16}/>
                 </button>
               </td>
             </tr>
@@ -144,8 +150,42 @@ const SongInfoModal: React.FC<{
                   className="ml-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
                   onClick={() => handleSearch(song.info?.arranger || '')}
                 >
-                  <Search size={16} />
+                  <Search size={16}/>
                 </button>
+              </td>
+            </tr>
+          )}
+          {song.info?.streaming && (
+            <tr className="border-b border-gray-300 dark:border-gray-600">
+              <td className="text-nowrap py-2 pr-4 font-semibold text-gray-700 dark:text-gray-300">配信サービス</td>
+              <td className="py-2 text-gray-900 dark:text-gray-100 flex flex-wrap gap-x-4 gap-y-1">
+
+                {services.map(([key, service]) => {
+                  // URLが存在しない場合は非表示（レンダリングしない）
+                  const url = song.info?.streaming?.[key];
+                  if (!url) return null;
+
+                  return (
+                    <a
+                      key={key}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mr-4 text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 flex items-center"
+                    >
+                      {service.icon !== "" && (
+                        <Image
+                          src={service.icon}
+                          alt={service.title}
+                          width={20}
+                          height={20}
+                          className="h-5 w-auto ml-2 mr-1 object-contain"
+                        />
+                      )}
+                      {service.title}
+                    </a>
+                  );
+                })}
               </td>
             </tr>
           )}

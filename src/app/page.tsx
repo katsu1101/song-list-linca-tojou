@@ -1,18 +1,15 @@
 "use client";
 
-import {ImageLogo}                    from "@/components/ImageLogo";
-import {ImageX}                       from "@/components/ImageX";
-import Menu                           from "@/components/Menu";
-import {SessionVideos}                from "@/components/SessionVideos";
-import {filterSongs, linkUrl}         from "@/lib/constants";
-import {checkVersionAndUpdateCache}   from "@/lib/versionChecker";
-import {Song, SongInfo, YouTubeVideo} from "@/types";
+import {ImageLogo, ImageX, Menu, SessionVideos} from "@/components";
+import {filterSongs, linkUrl}                   from "@/lib/constants";
+import {fetchSongInfo, fetchSongs}              from "@/lib/fetchSong";
+import {checkVersionAndUpdateCache}             from "@/lib/versionChecker";
+import {siteConfig}                             from "@/site";
+import {Song, SongInfo, YouTubeVideo}           from "@/types";
 
 import {useSearchParams}     from "next/navigation";
-import Papa                  from "papaparse";
-import {useEffect, useState} from "react";
+import {useEffect, useState, useSyncExternalStore} from "react";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export default function Home() {
   const searchParams = useSearchParams();
@@ -22,7 +19,8 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>(query);
   const [songInfoMap, setSongInfoMap] = useState<Record<string, SongInfo> | null>(null);
   const [isScrolled, setIsScrolled] = useState(false); // スクロールの位置
-  const [isClient, setIsClient] = useState(false);
+  // サーバーでは false、クライアントでは true（描画後の状態更新を避ける）
+  const isClient = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [menuOpen, setMenuOpen] = useState(false)
 
   // ✅ クリック時に検索バーへジャンルをセット
@@ -55,64 +53,27 @@ export default function Home() {
     const checkVersion = async () => {
       await checkVersionAndUpdateCache();
     };
-    checkVersion();
+    checkVersion()
+      .then(() => console.log("Version check completed"))
+      .catch(e => console.error("Version check failed:", e));
   }, []);
 
   useEffect(() => {
-    const fetchSongInfo = async () => {
-      try {
-        const res = await fetch(`${basePath}/songinfo.csv`);
-        const csvText = await res.text();
-        const {data}: { data: SongInfo[] } = Papa.parse(csvText, {
-          header: true,
-          skipEmptyLines: true,
-        });
 
-        const songInfoObj: Record<string, SongInfo> = {};
-        data.forEach((info) => {
-          songInfoObj[info.title] = info;
-        });
-
-        setSongInfoMap(songInfoObj);
-      } catch (error) {
-        console.error("Failed to load songinfo.csv:", error);
-      }
-    };
-
-    fetchSongInfo();
-  }, []);
+    fetchSongInfo(setSongInfoMap)
+      .then(() => console.log("Song info fetch completed"))
+      .catch(e => console.error("Song info fetch failed:", e));
+  }, [setSongInfoMap]);
 
   useEffect(() => {
     if (!songInfoMap) return;
-    const fetchSongs = async () => {
+    fetchSongs(songInfoMap, setSongs, setVideos)
+      .then(() => console.log("Songs fetch completed"))
+      .catch((e) => console.error("Songs fetch failed:", e));
 
-      try {
-        const res = await fetch(`${basePath}/songs.json`);
-        const data = await res.json();
-
-        const sortedSongs = [...data.songs].sort((a: Song, b: Song) => {
-          if (a.date !== b.date) {
-            return b.date.localeCompare(a.date);
-          }
-          return (a.timestamp || 0) - (b.timestamp || 0);
-        });
-        const songsWithInfo = sortedSongs.map((song) => ({
-          ...song,
-          info: songInfoMap[song.title] || null,
-        }));
-
-        setSongs(songsWithInfo);
-        setVideos(data.videos || {});
-      } catch (error) {
-        console.error("Failed to load songs.json:", error);
-      }
-    };
-
-    fetchSongs();
   }, [songInfoMap]);
 
   useEffect(() => {
-    setIsClient(true); // クライアント側でのみ `true` にする
     // クライアントサイドでのみ実行
     if (typeof window === "undefined") return;
 
@@ -155,7 +116,7 @@ export default function Home() {
             isScrolled ? "opacity-0 h-0" : "opacity-100 h-auto"
           }`}>
             <h1 className="text-2xl md:text-4xl font-bold whitespace-nowrap">
-              戸定梨香ちゃんの歌リスト
+              {siteConfig.title}{/*戸定梨香ちゃんの歌リスト*/}
             </h1>
             {/* メニューアイコン */}
             <Menu menuOpen={menuOpen} onClick={() => setMenuOpen(!menuOpen)}/>
@@ -191,7 +152,7 @@ export default function Home() {
             <div>
               {/* AddToAny のシェアボタンコンテナ */}
               <div title="検索結果をXでポスト！">
-                <a  href={linkUrl(searchQuery)} target="_blank">
+                <a href={linkUrl(searchQuery)} target="_blank">
                   <ImageX/>
                 </a>
               </div>

@@ -1,7 +1,7 @@
-import {YouTubeVideo} from "../../src/types";
-import axios          from "axios";
-import { chromium }   from 'playwright';
-import dotenv         from "dotenv";
+import axios                from "axios";
+import dotenv               from "dotenv";
+import {Browser, chromium} from 'playwright';
+import {Song, YouTubeVideo} from "@/types";
 
 // 配列を指定したサイズごとに分割する関数
 const chunkArray = <T>(arr: T[], size: number): T[][] =>
@@ -35,10 +35,18 @@ export const fetchVideos = async (videoIds: string[]): Promise<Record<string, Yo
 };
 
 export async function scrapeSongList(url: string, source: number) {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({headless: true});
+  try {
+    return await scrapeSongListWithBrowser(browser, url, source);
+  } finally {
+    await browser.close();
+  }
+}
+
+async function scrapeSongListWithBrowser(browser: Browser, url: string, source: number) {
   const page = await browser.newPage();
 
-  await page.goto(url, { waitUntil: "domcontentloaded" });
+  await page.goto(url, {waitUntil: "domcontentloaded"});
 
   // ブラウザの console.log を Node.js 側でキャッチ
   page.on("console", (msg) => {
@@ -47,7 +55,7 @@ export async function scrapeSongList(url: string, source: number) {
 
   const data = await page.evaluate((source) => {
     let currentDate = ""; // 直前の日時を保存
-    const results: any[] = [];
+    const results: Song[] = [];
 
     const targetDiv = document.querySelector(".post-body.entry-content");
 
@@ -78,18 +86,18 @@ export async function scrapeSongList(url: string, source: number) {
         if (child.nodeType === Node.TEXT_NODE) {
           // テキストノードの処理
           const text = (child as Element).textContent?.trim();
-          if (! text) return;
+          if (!text) return;
 
           if (text.startsWith("♪")) {
             artist = text.replace("♪", "").trim();
           } else if (text.startsWith("『") && text.endsWith("』")) {
-            work = text.replace(/『|』/g, "").trim();
+            work = text.replace(/[『』]/g, "").trim();
           } else if (text.startsWith("(") && text.endsWith(")")) {
-            note = text.replace(/\(|\)/g, "").trim();
+            note = text.replace(/[()]/g, "").trim();
           } else {
             title = text;
           }
-        } else if (! (node instanceof Element)) {
+        } else if (!(node instanceof Element)) {
           return
         } else if (child.nodeType === Node.ELEMENT_NODE) {
           if ((child as Element).tagName === "BR") {
@@ -121,75 +129,97 @@ export async function scrapeSongList(url: string, source: number) {
       });
 
       results.push({
-          date: currentDate, // 直前に取得した日付を適用
-          title,
-          artist,
-          work,
-          note,
-          url: videoUrl,
-          videoId,
-          timestamp,
-          source,
-        })
+        date: currentDate, // 直前に取得した日付を適用
+        title,
+        artist,
+        work,
+        note,
+        url: videoUrl,
+        videoId,
+        timestamp,
+        source,
+      })
     }, source);
 
     return results;
   }, source);
 
-  await browser.close();
-
   return data;
 }
 
-export async function scrapeLinkList(url: string) {
-  const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage();
+function extractVideoId(url: string): string | null {
+  try {
+    const u = new URL(url);
 
-  await page.goto(url, { waitUntil: "domcontentloaded" });
+    // 1) https://youtu.be/VIDEOID
+    if (u.hostname === "youtu.be") {
+      return u.pathname.slice(1); // "/mdstYm6pCIo" → "mdstYm6pCIo"
+    }
 
-  // ブラウザの console.log を Node.js 側でキャッチ
-  page.on("console", (msg) => {
-    console.log(`BROWSER LOG: ${msg.text()}`);
-  });
+    // 2) https://www.youtube.com/watch?v=VIDEOID
+    if (u.searchParams.has("v")) {
+      return u.searchParams.get("v");
+    }
 
-  const data = await page.evaluate((): { title: string, url: string }[] => {
-    const results: { title: string, url: string }[] = [];
-    const targetDiv = document.querySelector(".post-body.entry-content");
+    // 3) /embed/VIDEOID
+    const embedMatch = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+    if (embedMatch) {
+      return embedMatch[1];
+    }
 
-    if (!targetDiv) return [];
+    // 4) その他のパターン fallback
+    const idMatch = u.pathname.match(/\/([a-zA-Z0-9_-]{11})/);
+    return idMatch ? idMatch[1] : null;
 
-    targetDiv.childNodes.forEach((node) => {
+  } catch {
+    return null;
+  }
+}
 
-      let title = "";
-      let url = "";
-      if (node.childNodes.length < 1) {
-        return
-      }
+export function scrapeSongListFromText(text: string, source: number): Song[] {
+  const lines = text.split(/\r?\n/).map(l => l.trim());
+  const songs: Song[] = [];
 
-      // `p` タグの内容を取得
-      node.childNodes.forEach((child) => {
-        if (child.nodeType === Node.TEXT_NODE) {
-          // テキストノードの処理
-          const text = (child as Element).textContent?.trim();
-          if (! text) return;
-          title = text;
-        } else if (child.nodeType === Node.ELEMENT_NODE) {
-          if ((child as Element).tagName === "A") {
-            // `<a>` タグの処理（YouTube URL 抽出）
-            url = (child as Element).getAttribute("href") || "";
-            if (!url) return;
-          }
-        }
-      });
-      if (title==="") return
-      results.push({
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const line2 = lines[i + 1];
+    const line3 = lines[i + 2];
+
+    // ✅ 曲構造（タイトル → ♪アーティスト → URL）の検出
+    if (line.length > 0 && line2.length > 0 && line3.length > 0 &&
+      line2?.startsWith("♪") && line3?.startsWith("https://")) {
+      const title = line;
+      const artist = line2.replace(/^♪/, "").trim();
+      const url = line3;
+
+      // YouTube videoId 抽出
+      const videoId = extractVideoId(url) ?? "";
+      const timestampMatch = url.match(/[?&]t=(\d+)/);
+      const timestamp = timestampMatch ? parseInt(timestampMatch[1], 10) : 0;
+
+      songs.push({
+        source,
         title,
-        url
-      })
-    });
-    return results;
-  });
+        artist,
+        url,
+        videoId,
+        timestamp,
+        date: "", note: "", work: ""
+      });
+    }
+  }
 
-  await browser.close();
-  return data;
+  return songs;
+}
+
+
+// 単一のシートからCSVを取得して保存する関数
+export async function fetchCsv(sheetId: string, gid: string) {
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
+
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`(GID: ${gid}) の取得に失敗しました: ${res.status}`);
+  }
+  return await res.text();
 }
