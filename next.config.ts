@@ -1,7 +1,7 @@
 import {basePath}        from "@/site/runtime";
 import fs                from "fs";
 import type {NextConfig} from "next";
-import nextPWA           from "next-pwa";
+import nextPWA           from "@ducanh2912/next-pwa";
 import path              from "path";
 
 // 🔽 追加: ビルドバージョンを更新する関数
@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
 const withPWA = nextPWA({
   dest: "public",
   register: true,
-  skipWaiting: true,
+  workboxOptions: {skipWaiting: true},
   // 開発中に邪魔なら:
   disable: process.env.NODE_ENV !== "production",
 });
