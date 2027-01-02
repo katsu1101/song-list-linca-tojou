@@ -6,6 +6,11 @@ on:
 permissions:
   contents: write
 
+# gh-pages への書き込みがプレビュー公開と重ならないようにする
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -63,11 +68,28 @@ jobs:
           test -f out_linca/site-id.txt
           grep -qx "linca" out_linca/site-id.txt
 
-      - name: Publish to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+      # このリポジトリの gh-pages を別フォルダにチェックアウト
+      - name: Checkout gh-pages
+        uses: actions/checkout@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./out_linca
-          enable_jekyll: false
-          force_orphan: true
+          ref: gh-pages
+          path: target
+
+      # 本番側だけを入れ替える。確認用プレビュー（preview/）は残す
+      - name: Publish to gh-pages (keep preview/)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          find target -mindepth 1 -maxdepth 1 ! -name preview ! -name .git -exec rm -rf {} +
+          cp -a out_linca/. target/
+          touch target/.nojekyll
+
+      - name: Commit & push
+        working-directory: target
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy LINCA" || echo "No changes"
+          git push

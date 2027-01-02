@@ -1,5 +1,6 @@
 # pnpm-workspace.yaml
 allowBuilds:
+  '@parcel/watcher': set this to true or false
   sharp: true
   unrs-resolver: true
 # 脆弱性修正版へ寄せるための指定
