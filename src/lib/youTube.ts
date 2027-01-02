@@ -1,3 +1,16 @@
+/**
+ * YouTube公式の埋め込みプレーヤー用URLを組み立てる。
+ * プライバシー強化モード（youtube-nocookie.com）を使い、
+ * 開始秒数が指定されていればその位置から再生する。
+ */
+export function buildYouTubeEmbedUrl(videoId: string, startSeconds?: number): string {
+  const params = new URLSearchParams({autoplay: "1", rel: "0"});
+  if (startSeconds && startSeconds > 0) {
+    params.set("start", String(Math.floor(startSeconds)));
+  }
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+}
+
 export function formatDuration(isoDuration: string): string {
   if (!isoDuration) return "";
   // ISO8601形式の "PT#H#M#S" を正規表現で抽出
