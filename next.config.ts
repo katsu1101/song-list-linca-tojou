@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   basePath,
   assetPrefix: basePath ? `${basePath}/` : "",
   reactStrictMode: true,
+  allowedDevOrigins: ["192.168.*.*"],
 
   webpack: (config) => {
     // 必要に応じて Webpack のカスタム設定

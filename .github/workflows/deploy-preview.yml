@@ -1,0 +1,127 @@
+name: Deploy preview (manual)
+
+# 確認用プレビューを gh-pages ブランチの preview/ へ公開する。
+# 公開先: https://katsu1101.github.io/song-list-linca-tojou/preview/
+# 本番側（gh-pages のルート）には触らない。
+# データファイルは本番側のものをそのまま使う。
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "確認したいブランチ名（例: feat/embedded-video-player）"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# gh-pages への書き込みが本番公開と重ならないようにする
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 11
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          CI: false
+
+      # build:linca は NEXT_PUBLIC_BASE_PATH が本番用に固定されているため、
+      # プレビュー用に preview 配下のパスで直接ビルドする
+      - name: Build (preview)
+        run: pnpm exec cross-env NODE_ENV=production NEXT_PUBLIC_BASE_PATH=/song-list-linca-tojou/preview next build --webpack
+        env:
+          SITE_ID: linca
+
+      - name: Normalize output dir -> out_preview and write marker
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -d "out" ]; then
+            EXPORT_DIR="out"
+          elif [ -d "build" ]; then
+            EXPORT_DIR="build"
+          else
+            echo "No export dir found. Expected ./out or ./build"
+            ls -la
+            exit 1
+          fi
+
+          rm -rf out_preview
+          mv "${EXPORT_DIR}" out_preview
+
+          echo "linca-preview" > out_preview/site-id.txt
+          echo "${{ inputs.branch }}" > out_preview/preview-branch.txt
+
+          # マニフェストの開始URLが本番を指すので、プレビュー用に寄せる
+          if [ -f out_preview/linca/manifest.json ]; then
+            sed -i 's|https://katsu1101.github.io/song-list-linca-tojou/|https://katsu1101.github.io/song-list-linca-tojou/preview/|g' out_preview/linca/manifest.json
+          fi
+
+      - name: Guard (prevent wrong deploy)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f out_preview/site-id.txt
+          grep -qx "linca-preview" out_preview/site-id.txt
+          test -f out_preview/index.html
+
+      # このリポジトリの gh-pages を別フォルダにチェックアウト
+      - name: Checkout gh-pages
+        uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: target
+
+      - name: Publish to gh-pages preview/
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # 本番側のデータファイルを控えておく（プレビューでもそのまま使う）
+          mkdir -p /tmp/preview-data/linca
+          cp target/songinfo.csv /tmp/preview-data/songinfo.csv
+          cp target/streaming_list.csv /tmp/preview-data/streaming_list.csv
+          cp target/linca/songs.json /tmp/preview-data/linca/songs.json
+          cp target/linca/data-version.json /tmp/preview-data/linca/data-version.json
+
+          # preview/ だけを入れ替える。本番側には触らない
+          rm -rf target/preview
+          mkdir -p target/preview
+          cp -a out_preview/. target/preview/
+
+          # データファイルは本番側のもので上書きする
+          cp /tmp/preview-data/songinfo.csv target/preview/songinfo.csv
+          cp /tmp/preview-data/streaming_list.csv target/preview/streaming_list.csv
+          mkdir -p target/preview/linca
+          cp /tmp/preview-data/linca/songs.json target/preview/linca/songs.json
+          cp /tmp/preview-data/linca/data-version.json target/preview/linca/data-version.json
+
+      - name: Commit & push
+        working-directory: target
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A preview
+          git commit -m "Deploy preview (${{ inputs.branch }})" || echo "No changes"
+          git push
