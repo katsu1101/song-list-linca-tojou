@@ -175,10 +175,10 @@ const VideoCard: React.FC<{
               href={`https://www.youtube.com/watch?v=${videoData.id}${playingStart ? `&t=${playingStart}s` : ""}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-lg text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
               YouTubeで開く
-              <ExternalLink size={14}/>
+              <ExternalLink size={18}/>
             </a>
           </div>
         )}
@@ -228,11 +228,11 @@ const VideoCard: React.FC<{
                   href={`https://www.youtube.com/watch?v=${song.videoId}${song.timestamp ? `&t=${song.timestamp}s` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mr-2 text-gray-400 dark:text-gray-500 hover:text-blue-500 dark:hover:text-blue-300 transition-colors"
+                  className="mr-1 p-1.5 text-gray-400 dark:text-gray-500 hover:text-blue-500 dark:hover:text-blue-300 transition-colors"
                   title="YouTubeで開く"
                   aria-label={`${song.title}をYouTubeで開く`}
                 >
-                  <ExternalLink size={14}/>
+                  <ExternalLink size={22}/>
                 </a>
 
                 <GenreBadge genre={song.info?.genre} onClick={handleGenreClick}/>
