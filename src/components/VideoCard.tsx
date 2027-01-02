@@ -1,6 +1,6 @@
 import {GenreBadge, MusicServiceLinks, OpEdBadge, SongInfoModal, YTVideoInfoModal} from "@/components/";
 
-import {buildYouTubeEmbedUrl}              from "@/lib/youTube";
+import {buildYouTubeEmbedUrl, buildYouTubePlayerCommand} from "@/lib/youTube";
 import {Song, YouTubeVideo}                 from "@/types";
 import {ExternalLink, Info, Play}           from "lucide-react";
 import Image                                from "next/image";
@@ -24,6 +24,75 @@ const VideoCard: React.FC<{
   const [openInfo, setOpenInfo] = useState<string | null>(null);
   const [openVideoInfo, setOpenVideoInfo] = useState(false);
   const infoRef = useRef<HTMLDivElement>(null);
+  const playerAreaRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  // iPhoneでは、タップ後に作ったプレーヤーの自動再生が止められやすい。
+  // 表示範囲に入ったカードだけプレーヤーを先に読み込み、タップ時に再生を指示する。
+  const [playerLoaded, setPlayerLoaded] = useState(false);
+  const [playerSrc, setPlayerSrc] = useState<string | null>(null);
+  const playingStartRef = useRef(playingStart);
+  playingStartRef.current = playingStart;
+  const previousPlayingStartRef = useRef<number | null>(null);
+
+  const sendPlayerCommand = (
+    func: "playVideo" | "pauseVideo" | "seekTo",
+    args: Array<number | boolean> = [],
+  ) => {
+    iframeRef.current?.contentWindow?.postMessage(
+      buildYouTubePlayerCommand(func, args),
+      "https://www.youtube-nocookie.com",
+    );
+  };
+
+  const loadPlayer = (start: number | null) => {
+    if (!videoData || playerSrc) return;
+    setPlayerSrc(buildYouTubeEmbedUrl(videoData.id, start ?? 0, {
+      autoplay: start !== null,
+      origin: window.location.origin,
+    }));
+    setPlayerLoaded(true);
+  };
+
+  const playFrom = (start: number) => {
+    loadPlayer(start);
+    // 先読み済みなら、タップの流れの中でそのまま再生を指示する
+    if (playerLoaded) {
+      sendPlayerCommand("seekTo", [start, true]);
+      sendPlayerCommand("playVideo");
+    }
+    onPlay(start);
+  };
+
+  // 表示範囲に入ったカードだけプレーヤーを先読みする
+  useEffect(() => {
+    const area = playerAreaRef.current;
+    if (!area || playerLoaded) return;
+    if (typeof IntersectionObserver === "undefined") {
+      loadPlayer(null);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadPlayer(null);
+          observer.disconnect();
+        }
+      },
+      {rootMargin: "300px"},
+    );
+    observer.observe(area);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playerLoaded]);
+
+  // 別のカードで再生が始まったら、このカードのプレーヤーを止める
+  useEffect(() => {
+    if (previousPlayingStartRef.current !== null && playingStart === null) {
+      sendPlayerCommand("pauseVideo");
+    }
+    previousPlayingStartRef.current = playingStart;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playingStart]);
 
   // クリック外で閉じる処理をSongInfoModalとVideoCardに集約
   useEffect(() => {
@@ -51,55 +120,67 @@ const VideoCard: React.FC<{
       className="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-4 flex flex-col md:flex-row gap-4"
     >
       <div className="w-full flex-shrink-0">
-        {playingStart !== null ? (
-          <div className="rounded-lg overflow-hidden">
+        <div ref={playerAreaRef} className="relative aspect-video rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
+          {playerLoaded && playerSrc && (
             <iframe
-              key={playingStart}
-              src={buildYouTubeEmbedUrl(videoData.id, playingStart)}
+              ref={iframeRef}
+              src={playerSrc}
               title={videoTitle}
-              className="w-full aspect-video"
+              className="absolute inset-0 h-full w-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-            />
-            <div className="flex justify-end mt-1">
-              <a
-                href={`https://www.youtube.com/watch?v=${videoData.id}${playingStart ? `&t=${playingStart}s` : ""}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                YouTubeで開く
-                <ExternalLink size={14}/>
-              </a>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => onPlay(0)}
-            className="relative block w-full rounded-lg overflow-hidden group"
-            title="サイト内で再生"
-            aria-label={`${videoTitle}をサイト内で再生`}
-          >
-            {thumbnailUrl ? <Image
-              src={thumbnailUrl}
-              alt={videoTitle}
-              width={320}
-              height={180}
-              className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = `https://placehold.co/320x180/6b7280/ffffff?text=No+Image`;
+              tabIndex={playingStart !== null ? 0 : -1}
+              onLoad={() => {
+                // 先読みが間に合わなかった場合も、読み込み後に再生を指示する
+                const start = playingStartRef.current;
+                if (start !== null) {
+                  sendPlayerCommand("seekTo", [start, true]);
+                  sendPlayerCommand("playVideo");
+                }
               }}
-              priority
-            /> : <></>}
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex items-center justify-center w-14 h-14 rounded-full bg-black/60 text-white transition-transform duration-300 group-hover:scale-110">
-                <Play size={28} fill="currentColor"/>
+            />
+          )}
+          {playingStart === null && (
+            <button
+              type="button"
+              onClick={() => playFrom(0)}
+              className="absolute inset-0 block w-full group"
+              title="サイト内で再生"
+              aria-label={`${videoTitle}をサイト内で再生`}
+            >
+              {thumbnailUrl ? <Image
+                src={thumbnailUrl}
+                alt={videoTitle}
+                width={320}
+                height={180}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = `https://placehold.co/320x180/6b7280/ffffff?text=No+Image`;
+                }}
+                priority
+              /> : <></>}
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="flex items-center justify-center w-14 h-14 rounded-full bg-black/60 text-white transition-transform duration-300 group-hover:scale-110">
+                  <Play size={28} fill="currentColor"/>
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          )}
+        </div>
+        {playingStart !== null && (
+          <div className="flex justify-end mt-1">
+            <a
+              href={`https://www.youtube.com/watch?v=${videoData.id}${playingStart ? `&t=${playingStart}s` : ""}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >
+              YouTubeで開く
+              <ExternalLink size={14}/>
+            </a>
+          </div>
         )}
         <div className="flex justify-between items-start mb-2">
           <a
@@ -137,7 +218,7 @@ const VideoCard: React.FC<{
                 </button>
                 <button
                   type="button"
-                  onClick={() => onPlay(song.timestamp ?? 0)}
+                  onClick={() => playFrom(song.timestamp ?? 0)}
                   className="font-medium text-left text-gray-800 dark:text-gray-200 hover:underline hover:text-blue-500 dark:hover:text-blue-300 mr-1"
                   title="サイト内でこの曲から再生"
                 >
