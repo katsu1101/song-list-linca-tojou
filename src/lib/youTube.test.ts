@@ -23,15 +23,15 @@ describe("formatDuration", () => {
 });
 
 describe("buildYouTubeEmbedUrl", () => {
-  test("プライバシー強化モードの埋め込みURLになる", () => {
+  test("通常の埋め込みURLになる", () => {
     expect(buildYouTubeEmbedUrl("abcdefghijk")).toBe(
-      "https://www.youtube-nocookie.com/embed/abcdefghijk?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
+      "https://www.youtube.com/embed/abcdefghijk?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
     );
   });
 
   test("開始秒数を指定できる", () => {
     expect(buildYouTubeEmbedUrl("abcdefghijk", 90)).toBe(
-      "https://www.youtube-nocookie.com/embed/abcdefghijk?autoplay=1&rel=0&playsinline=1&enablejsapi=1&start=90"
+      "https://www.youtube.com/embed/abcdefghijk?autoplay=1&rel=0&playsinline=1&enablejsapi=1&start=90"
     );
   });
 
@@ -44,7 +44,7 @@ describe("buildYouTubeEmbedUrl", () => {
       autoplay: false,
       origin: "https://katsu1101.github.io",
     })).toBe(
-      "https://www.youtube-nocookie.com/embed/abcdefghijk?autoplay=0&rel=0&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fkatsu1101.github.io"
+      "https://www.youtube.com/embed/abcdefghijk?autoplay=0&rel=0&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fkatsu1101.github.io"
     );
   });
 });

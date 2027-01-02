@@ -40,7 +40,7 @@ const VideoCard: React.FC<{
   ) => {
     iframeRef.current?.contentWindow?.postMessage(
       buildYouTubePlayerCommand(func, args),
-      "https://www.youtube-nocookie.com",
+      "https://www.youtube.com",
     );
   };
 

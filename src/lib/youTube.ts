@@ -1,6 +1,7 @@
 /**
  * YouTube公式の埋め込みプレーヤー用URLを組み立てる。
- * プライバシー強化モード（youtube-nocookie.com）を使い、
+ * 通常の埋め込み（www.youtube.com）を使い、
+ * Premium会員なら広告なしで再生できるようにし、
  * 開始秒数が指定されていればその位置から再生する。
  */
 export function buildYouTubeEmbedUrl(
@@ -22,7 +23,7 @@ export function buildYouTubeEmbedUrl(
   if (startSeconds && startSeconds > 0) {
     params.set("start", String(Math.floor(startSeconds)));
   }
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+  return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
 }
 
 /** IFrame Player APIへ送るコマンド（postMessage用）を組み立てる */
