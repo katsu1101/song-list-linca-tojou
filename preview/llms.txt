@@ -1,0 +1,20 @@
+# 戸定梨香ちゃんの歌リスト
+
+> VTuber戸定梨香さんが配信で歌った曲を、曲名やタグで検索し、配信の該当箇所から再生できる歌リストです。
+
+AI検索・引用での利用は歓迎します。引用する場合は、出典としてサイト名とURLへのリンクを示してください。AIモデルの学習への利用は、ドメイン直下のrobots.txtでお断りしています。
+
+## サイト
+
+- URL: https://katsu1101.github.io/song-list-linca-tojou/
+- 作者: かつき (katsu1101)
+- 作者のトップページ: https://katsu1101.github.io/
+- 検索: URLの `?s=キーワード` で曲名検索、`?s=%23タグ名` でタグ検索ができます（例: https://katsu1101.github.io/song-list-linca-tojou/?s=%23アニソン ）
+
+## 引用について
+
+- 推奨する出典表記: かつき「戸定梨香ちゃんの歌リスト」https://katsu1101.github.io/song-list-linca-tojou/
+
+## サイトマップ
+
+- https://katsu1101.github.io/song-list-linca-tojou/sitemap.xml
