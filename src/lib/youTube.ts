@@ -3,12 +3,34 @@
  * プライバシー強化モード（youtube-nocookie.com）を使い、
  * 開始秒数が指定されていればその位置から再生する。
  */
-export function buildYouTubeEmbedUrl(videoId: string, startSeconds?: number): string {
-  const params = new URLSearchParams({autoplay: "1", rel: "0"});
+export function buildYouTubeEmbedUrl(
+  videoId: string,
+  startSeconds?: number,
+  options?: {autoplay?: boolean; origin?: string},
+): string {
+  const params = new URLSearchParams({
+    autoplay: options?.autoplay === false ? "0" : "1",
+    rel: "0",
+    // iPhoneでも全画面へ切り替わらず、その場で再生できるようにする
+    playsinline: "1",
+    // 先読みしたプレーヤーへ、タップ時に再生・一時停止を指示できるようにする
+    enablejsapi: "1",
+  });
+  if (options?.origin) {
+    params.set("origin", options.origin);
+  }
   if (startSeconds && startSeconds > 0) {
     params.set("start", String(Math.floor(startSeconds)));
   }
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+}
+
+/** IFrame Player APIへ送るコマンド（postMessage用）を組み立てる */
+export function buildYouTubePlayerCommand(
+  func: "playVideo" | "pauseVideo" | "seekTo",
+  args: Array<number | boolean> = [],
+): string {
+  return JSON.stringify({event: "command", func, args});
 }
 
 export function formatDuration(isoDuration: string): string {
