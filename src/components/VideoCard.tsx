@@ -15,12 +15,14 @@ const VideoCard: React.FC<{
   songs: Song[];
   handleGenreClick: (tag: string) => void;
   handleTextSearch: (q: string) => void;
-}> = ({videoData, songs, handleGenreClick, handleTextSearch}) => {
+  /** このカードが再生中なら開始秒数、そうでなければ null（再生中は1カードだけ） */
+  playingStart: number | null;
+  /** このカードで再生を始める */
+  onPlay: (start: number) => void;
+}> = ({videoData, songs, handleGenreClick, handleTextSearch, playingStart, onPlay}) => {
 
   const [openInfo, setOpenInfo] = useState<string | null>(null);
   const [openVideoInfo, setOpenVideoInfo] = useState(false);
-  // サイト内再生の開始秒数。null のときはサムネイル表示
-  const [playingStart, setPlayingStart] = useState<number | null>(null);
   const infoRef = useRef<HTMLDivElement>(null);
 
   // クリック外で閉じる処理をSongInfoModalとVideoCardに集約
@@ -75,7 +77,7 @@ const VideoCard: React.FC<{
         ) : (
           <button
             type="button"
-            onClick={() => setPlayingStart(0)}
+            onClick={() => onPlay(0)}
             className="relative block w-full rounded-lg overflow-hidden group"
             title="サイト内で再生"
             aria-label={`${videoTitle}をサイト内で再生`}
@@ -135,7 +137,7 @@ const VideoCard: React.FC<{
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPlayingStart(song.timestamp ?? 0)}
+                  onClick={() => onPlay(song.timestamp ?? 0)}
                   className="font-medium text-left text-gray-800 dark:text-gray-200 hover:underline hover:text-blue-500 dark:hover:text-blue-300 mr-1"
                   title="サイト内でこの曲から再生"
                 >
