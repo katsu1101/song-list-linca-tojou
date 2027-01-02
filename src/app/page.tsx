@@ -165,6 +165,7 @@ export default function Home() {
         videos={videos}
         handleTextSearch={handleTextSearch}
         handleGenreClick={handleGenreClick}
+        isSearching={searchQuery.trim() !== ""}
       />
     </main>
   );
