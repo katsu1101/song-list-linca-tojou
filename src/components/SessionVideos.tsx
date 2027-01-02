@@ -1,6 +1,7 @@
 import VideoCard            from "@/components/VideoCard";
 import {Song, YouTubeVideo} from "@/types";
-import React                from "react";
+import {PlayingVideo, playingStartOf, startPlaying} from "@/lib/playingVideo";
+import React, {useState}     from "react";
 
 type Props = {
   filteredSongs: Song[];
@@ -21,6 +22,8 @@ export const SessionVideos: React.FC<Props> = ({
   filteredSongs,
   videos, handleTextSearch, handleGenreClick
 }) => {
+  // サイト内で再生中のカードは1つだけに保つ
+  const [playing, setPlaying] = useState<PlayingVideo | null>(null);
 
   // ✅ 日付ごとにグループ化（videoIdごと）
   const groupedSongs: Record<string, Record<string, Song[]>> = {};
@@ -48,6 +51,8 @@ export const SessionVideos: React.FC<Props> = ({
                     key={videoId} videoData={videos[videoId]} songs={songs}
                     handleGenreClick={handleGenreClick}
                     handleTextSearch={handleTextSearch}
+                    playingStart={playingStartOf(playing, `${date}:${videoId}`)}
+                    onPlay={(start) => setPlaying(startPlaying(`${date}:${videoId}`, start))}
                   />
                 );
               })}
